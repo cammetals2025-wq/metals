@@ -86,6 +86,7 @@
         .btn-gps { background: #0284c7; color: white; font-size: 0.85rem; }
         .btn-success { background: var(--success); color: white; font-size: 0.85rem; }
         .btn-danger { background: var(--danger); color: white; font-size: 0.85rem; }
+        .btn-delete { background: #7f1d1d; color: white; font-size: 0.85rem; }
         .btn-print { background: #475569; color: white; font-size: 0.85rem; }
         .btn-sign { background: #7c3aed; color: white; font-size: 0.85rem; }
 
@@ -276,7 +277,7 @@
     let map = null;
     let markers = {};
     let previousAlertsState = {};
-    let pendingOrderForSign = null; // لتخزين الطلب المراد طباعته بعد التوقيع
+    let pendingOrderForSign = null;
 
     // إعداد لوحة الرسم للتوقيع
     const canvas = document.getElementById('sigCanvas');
@@ -397,7 +398,7 @@
     function listenToAllOrders() {
         db.collection('movement_orders').orderBy('createdAt', 'desc').onSnapshot((snapshot) => {
             const orders = [];
-            snapshot.forEach(doc => orders.push(doc.data()));
+            snapshot.forEach(doc => orders.push({ docId: doc.id, ...doc.data() }));
             renderAlerts(orders);
             renderOrdersList(orders);
             updateMapMarkers(orders);
@@ -440,6 +441,10 @@
 
         orders.forEach(order => {
             if (order.status === 'rejected') return;
+            const lat = Number(order.currentLat);
+            const lng = Number(order.currentLng);
+            if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
             const statusLabels = {
                 'pending': '⏳ بانتظار الاعتماد',
                 'approved': '✅ معتمد (جاهز للانطلاق)',
@@ -457,13 +462,15 @@
                     الحالة: <b>${statusLabels[order.status]}</b>
                 </div>`;
 
-            markers[order.id] = L.marker([order.currentLat, order.currentLng]).addTo(map).bindPopup(popup);
+            markers[order.docId || order.id] = L.marker([lat, lng]).addTo(map).bindPopup(popup);
         });
     }
 
     function focusVehicle(lat, lng) {
-        if (map) {
-            map.setView([lat, lng], 15);
+        const nLat = Number(lat);
+        const nLng = Number(lng);
+        if (map && Number.isFinite(nLat) && Number.isFinite(nLng)) {
+            map.setView([nLat, nLng], 15);
             document.getElementById('trackingMap').scrollIntoView({ behavior: 'smooth' });
         }
     }
@@ -485,6 +492,7 @@
         };
 
         container.innerHTML = orders.map(order => {
+            const docKey = order.docId || order.id;
             const b = badgeInfo[order.status] || badgeInfo['pending'];
             const orderJson = encodeURIComponent(JSON.stringify(order));
             const attachmentUrl = order.mediaUrl || order.videoUrl || '';
@@ -515,13 +523,14 @@
                     </div>
                     ${mediaHtml}
                     <div class="actions-bar">
-                        <button class="btn btn-success" onclick="changeOrderStatus('${order.id}', 'approved')">✅ اعتماد وإصدار أمر حركة</button>
-                        <button class="btn btn-danger" onclick="changeOrderStatus('${order.id}', 'rejected')">❌ رفض / حجز</button>
+                        <button class="btn btn-success" onclick="changeOrderStatus('${docKey}', 'approved')">✅ اعتماد وإصدار أمر حركة</button>
+                        <button class="btn btn-danger" onclick="changeOrderStatus('${docKey}', 'rejected')">❌ رفض / حجز</button>
                         <button class="btn btn-gps" onclick="focusVehicle(${order.currentLat}, ${order.currentLng})">📍 تتبع على الخريطة</button>
                         ${order.status !== 'pending' && order.status !== 'rejected' ? `
                             <button class="btn btn-sign" onclick="openSignatureModal('${orderJson}')">✍️ توقيع وطباعة</button>
                             <button class="btn btn-print" onclick="printOrder('${orderJson}')">🖨️ طباعة مباشرة</button>
                         ` : ''}
+                        <button class="btn btn-delete" onclick="deleteOrder('${docKey}', '${order.id}')">🗑️ حذف من السجل</button>
                     </div>
                 </div>
             `;
@@ -533,6 +542,21 @@
             status: newStatus,
             lastUpdate: new Date().toLocaleTimeString('ar-SY')
         });
+    }
+
+    function deleteOrder(docId, orderLabel) {
+        const confirmed = confirm(`هل أنت متأكد من حذف أمر الحركة (${orderLabel}) نهائياً من السجل السحابي؟ لا يمكن التراجع عن هذا الإجراء.`);
+        if (!confirmed) return;
+
+        db.collection('movement_orders').doc(docId).delete()
+            .then(() => {
+                delete previousAlertsState[orderLabel];
+                alert(`✅ تم حذف أمر الحركة (${orderLabel}) من السجل.`);
+            })
+            .catch((err) => {
+                console.error(err);
+                alert('❌ تعذر حذف الحركة من السجل. تحقق من صلاحيات Firestore.');
+            });
     }
 
     function printOrder(encodedOrder) {
