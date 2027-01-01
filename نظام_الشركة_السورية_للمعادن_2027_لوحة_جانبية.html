@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشركة السورية للمعادن - فرع دير الزور 2027</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --sidebar: #111827;
+    --sidebar-hover: #1f2937;
+    --accent: #0ea5e9;
+    --accent-dark: #0284c7;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+  }
+
+  body.dark {
+    --bg: #0b1120;
+    --sidebar: #090d16;
+    --sidebar-hover: #1e293b;
+    --card: #111827;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #1e293b;
+  }
+
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+  .tab-r { display: none; }
+
+  /* القائمة الجانبية */
+  .sidebar {
+    width: 265px; background: var(--sidebar); color: #fff; flex-shrink: 0;
+    display: flex; flex-direction: column; border-left: 1px solid rgba(255,255,255,0.08);
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .sb-head {
+    padding: 22px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sb-logo {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 17px; color: #fff; flex-shrink: 0;
+  }
+  .sb-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+  .sb-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+
+  .sb-menu { padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .nav-item {
+    padding: 11px 14px; border-radius: 10px; cursor: pointer; font-size: 13.5px;
+    font-weight: 600; color: #cbd5e1; display: flex; align-items: center; gap: 10px;
+    transition: all 0.15s; user-select: none;
+  }
+  .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+
+  #t1:checked ~ .sidebar label[for="t1"],
+  #t2:checked ~ .sidebar label[for="t2"],
+  #t3:checked ~ .sidebar label[for="t3"],
+  #t4:checked ~ .sidebar label[for="t4"],
+  #t5:checked ~ .sidebar label[for="t5"],
+  #t6:checked ~ .sidebar label[for="t6"],
+  #t7:checked ~ .sidebar label[for="t7"],
+  #t8:checked ~ .sidebar label[for="t8"],
+  #t9:checked ~ .sidebar label[for="t9"],
+  #t10:checked ~ .sidebar label[for="t10"] {
+    background: linear-gradient(90deg, rgba(14,165,233,0.2), rgba(14,165,233,0.05));
+    color: #38bdf8; border-right: 4px solid #38bdf8;
+  }
+
+  /* المحتوى الرئيسي */
+  .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 20;
+  }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .pill-live {
+    background: rgba(16,185,129,0.15); color: #10b981; padding: 4px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .content { padding: 24px; max-width: 1440px; width: 100%; margin: 0 auto; }
+  .view { display: none; animation: slideUp 0.2s ease; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  #t1:checked ~ .main-area #v1,
+  #t2:checked ~ .main-area #v2,
+  #t3:checked ~ .main-area #v3,
+  #t4:checked ~ .main-area #v4,
+  #t5:checked ~ .main-area #v5,
+  #t6:checked ~ .main-area #v6,
+  #t7:checked ~ .main-area #v7,
+  #t8:checked ~ .main-area #v8,
+  #t9:checked ~ .main-area #v9,
+  #t10:checked ~ .main-area #v10 { display: block; }
+
+  /* البطاقات */
+  .box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  }
+  .box-header {
+    font-size: 16px; font-weight: 800; margin: 0 0 18px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .stat-tile {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-top: 4px solid var(--accent);
+  }
+  .stat-tile.g { border-top-color: var(--green); }
+  .stat-tile.r { border-top-color: var(--red); }
+  .stat-tile.a { border-top-color: var(--amber); }
+  .stat-tile.p { border-top-color: var(--purple); }
+  .st-lbl { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+  .st-num { font-size: 22px; font-weight: 900; }
+  .st-sub { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+
+  .wh-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .wh-item {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .wh-name { font-weight: 800; font-size: 14px; margin-bottom: 12px; color: var(--accent); }
+  .wh-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .wh-total {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    display: flex; justify-content: space-between; font-weight: 900; font-size: 14px;
+  }
+
+  /* النماذج والأزرار */
+  .f-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  input, select {
+    padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px;
+    background: var(--bg); color: var(--text); font-size: 13.5px; width: 100%;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+  button {
+    padding: 8px 14px; border: none; border-radius: 9px; cursor: pointer;
+    font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+    transition: opacity 0.15s;
+  }
+  button:hover { opacity: 0.9; }
+  .btn-sky { background: var(--accent); color: #fff; }
+  .btn-grn { background: var(--green); color: #fff; }
+  .btn-amb { background: var(--amber); color: #fff; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-out { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-xs { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+
+  /* الجداول */
+  .t-scroll { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); border-left: 1px solid var(--border); text-align: center; }
+  th { background: var(--bg); font-weight: 800; white-space: nowrap; }
+
+  /* البيانات الأساسية */
+  .master-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .m-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .m-ul { list-style: none; padding: 0; margin: 12px 0 0; max-height: 360px; overflow-y: auto; }
+  .m-ul li {
+    background: var(--card); border: 1px solid var(--border); padding: 8px 10px;
+    margin-bottom: 6px; border-radius: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .m-label { flex: 1; font-size: 13px; font-weight: 700; text-align: right; }
+
+  #edit-drawer {
+    display: none; background: rgba(245, 158, 11, 0.12); border: 2px solid var(--amber);
+    padding: 14px; border-radius: 12px; margin-bottom: 18px;
+  }
+
+  @media (max-width: 850px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .sb-menu { flex-direction: row; flex-wrap: wrap; }
+    .nav-item { padding: 8px 11px; font-size: 12.5px; }
+  }
+  @media print {
+    .sidebar, .topbar, .no-print { display: none !important; }
+    .view { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<input type="radio" name="nav" id="t1" class="tab-r" checked>
+<input type="radio" name="nav" id="t2" class="tab-r">
+<input type="radio" name="nav" id="t3" class="tab-r">
+<input type="radio" name="nav" id="t4" class="tab-r">
+<input type="radio" name="nav" id="t5" class="tab-r">
+<input type="radio" name="nav" id="t6" class="tab-r">
+<input type="radio" name="nav" id="t7" class="tab-r">
+<input type="radio" name="nav" id="t8" class="tab-r">
+<input type="radio" name="nav" id="t9" class="tab-r">
+<input type="radio" name="nav" id="t10" class="tab-r">
+
+<aside class="sidebar">
+  <div class="sb-head">
+    <div class="sb-logo">SM</div>
+    <div>
+      <div class="sb-title">الشركة السورية للمعادن</div>
+      <div class="sb-sub">فرع دير الزور • نظام 2027</div>
+    </div>
+  </div>
+  <div class="sb-menu">
+    <label for="t1" class="nav-item">📊 لوحة الملخص والمؤشرات</label>
+    <label for="t2" class="nav-item">📥 مذكرات الإدخال</label>
+    <label for="t3" class="nav-item">📤 مذكرات الإخراج</label>
+    <label for="t4" class="nav-item">🏭 بطاقة الجرد التلقائي</label>
+    <label for="t5" class="nav-item">🔍 تصفية الإدخالات</label>
+    <label for="t6" class="nav-item">🔎 تصفية الإخراجات</label>
+    <label for="t7" class="nav-item">🏢 إحصاء الجهات</label>
+    <label for="t8" class="nav-item">👷 أجور المتعهدين ($)</label>
+    <label for="t9" class="nav-item">💰 الصندوق والمصاريف</label>
+    <label for="t10" class="nav-item">⚙ البيانات الأساسية (تعديل)</label>
+  </div>
+</aside>
+
+<div class="main-area">
+  <header class="topbar">
+    <div class="topbar-right">
+      <span style="font-weight:800; font-size:15px;">لوحة المتابعة المالية والمستودعية الشاملة</span>
+      <span class="pill-live">● جاهز للعمل</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-out btn-xs" onclick="document.body.classList.toggle('dark')">🌓 ليلي / نهاري</button>
+      <button type="button" class="btn-grn btn-xs" onclick="exportCSV()">📥 تصدير إكسل</button>
+      <button type="button" class="btn-sky btn-xs" onclick="saveBackup()">💾 نسخة احتياطية</button>
+      <button type="button" class="btn-amb btn-xs" onclick="document.getElementById('f-imp').click()">📂 استعادة</button>
+      <input type="file" id="f-imp" style="display:none" accept=".json" onchange="loadBackup(this)">
+      <button type="button" class="btn-out btn-xs" onclick="window.print()">🖨 طباعة</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- 1. لوحة الملخص -->
+    <div id="v1" class="view">
+      <div class="stats-row" id="kpi-area"></div>
+      <div class="box">
+        <div class="box-header">🏭 أرصدة مستودعات دير الزور الستة المعتمدة (صافي الوزن المتبقي - كغ)</div>
+        <div class="wh-cards" id="wh-area"></div>
+      </div>
+    </div>
+
+    <!-- 2. مذكرات الإدخال -->
+    <div id="v2" class="view">
+      <div class="box no-print">
+        <div class="box-header">📥 تسجيل مذكرة إدخال مستودعي جديدة</div>
+        <div class="f-grid">
+          <div class="field"><label>رقم المذكرة الدفتري *</label><input type="text" id="in-doc"></div>
+          <div class="field"><label>التاريخ *</label><input type="date" id="in-date"></div>
+          <div class="field"><label>المستودع *</label><select id="in-wh" class="s-wh"></select></div>
+          <div class="field"><label>المورد / الجهة المسلمة *</label><select id="in-ent" class="s-ent"></select></div>
+          <div class="field"><label>اسم المادة / الصنف *</label><select id="in-mat" class="s-mat"></select></div>
+          <div class="field"><label>الوزن / الكمية (كغ) *</label><input type="number" id="in-w" step="0.01"></div>
+          <div class="field"><label>اسم المتعهد</label><select id="in-cont" class="s-cont"></select></div>
+          <div class="field"><label>أجور الإدخال ($)</label><input type="number" id="in-fee" value="0" step="0.01"></div>
+          <div class="field"><label>رقم القيد في الأمين</label><input type="text" id="in-am"></div>
+          <div class="field"><label>حالة التدقيق</label><select id="in-aud"><option>غير مدقق</option><option>مدقق</option></select></div>
+          <div class="field"><label>ملاحظات</label><input type="text" id="in-note"></div>
+        </div>
+        <button type="button" class="btn-grn" style="margin-top:15px;" onclick="addIn()">➕ حفظ مذكرة الإدخال</button>
+      </div>
+      <div class="box">
+        <div class="box-header">سجل مذكرات الإدخال المستودعي</div>
+        <div class="t-scroll">
+          <table>
+            <thead><tr><th>رقم المذكرة</th><th>التاريخ</th><th>المستودع</th><th>الجهة المسلمة</th><th>المادة</th><th>الوزن (كغ)</th><th>المتعهد</th><th>أجور الإدخال ($)</th><th>قيد الأمين</th><th>التدقيق</th><th>ملاحظات</th><th class="no-print">حذف</th></tr></thead>
+            <tbody id="tb-in"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. مذكرات الإخراج -->
+    <div id="v3" class="view">
+      <div class="box no-print">
+        <div class="box-header">📤 تسجيل مذكرة إخراج مستودعي جديدة</div>
+        <div class="f-grid">
+          <div class="field"><label>رقم المذكرة الدفتري *</label><input type="text" id="out-doc"></div>
+          <div class="field"><label>التاريخ *</label><input type="date" id="out-date"></div>
+          <div class="field"><label>المستودع *</label><select id="out-wh" class="s-wh"></select></div>
+          <div class="field"><label>الجهة المستلمة / العميل *</label><select id="out-ent" class="s-ent"></select></div>
+          <div class="field"><label>اسم المادة / الصنف *</label><select id="out-mat" class="s-mat"></select></div>
+          <div class="field"><label>الوزن / الكمية (كغ) *</label><input type="number" id="out-w" step="0.01"></div>
+          <div class="field"><label>اسم المتعهد</label><select id="out-cont" class="s-cont"></select></div>
+          <div class="field"><label>أجور الإخراج ($)</label><input type="number" id="out-fee" value="0" step="0.01"></div>
+          <div class="field"><label>رقم القيد في الأمين</label><input type="text" id="out-am"></div>
+          <div class="field"><label>حالة التدقيق</label><select id="out-aud"><option>غير مدقق</option><option>مدقق</option></select></div>
+          <div class="field"><label>ملاحظات</label><input type="text" id="out-note"></div>
+        </div>
+        <button type="button" class="btn-grn" style="margin-top:15px;" onclick="addOut()">➕ حفظ مذكرة الإخراج</button>
+      </div>
+      <div class="box">
+        <div class="box-header">سجل مذكرات الإخراج المستودعي</div>
+        <div class="t-scroll">
+          <table>
+            <thead><tr><th>رقم المذكرة</th><th>التاريخ</th><th>المستودع</th><th>الجهة المستلمة</th><th>المادة</th><th>الوزن (كغ)</th><th>المتعهد</th><th>أجور الإخراج ($)</th><th>قيد الأمين</th><th>التدقيق</th><th>ملاحظات</th><th class="no-print">حذف</th></tr></thead>
+            <tbody id="tb-out"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. بطاقة الجرد -->
+    <div id="v4" class="view">
+      <div class="box">
+        <div class="box-header">🏭 بطاقة الجرد التلقائي للأصناف حسب مستودعات دير الزور</div>
+        <div class="t-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>م</th><th>اسم المادة / الصنف</th><th>الوحدة</th>
+                <th>رصيد دير الزور اخلاءات</th><th>رصيد دير الزور تحت التشغيل</th>
+                <th>رصيد المنطقة الصناعية - تحت التشغيل</th><th>رصيد المنطقة الصناعية - اخلاءات</th>
+                <th>رصيد دير الزور مشتريات</th><th>رصيد دير الزور مصادرات</th>
+                <th>إجمالي الإدخال</th><th>إجمالي الإخراجات</th><th>إجمالي الرصيد الكلي</th>
+              </tr>
+            </thead>
+            <tbody id="tb-inv"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. تصفية الإدخالات -->
+    <div id="v5" class="view">
+      <div class="box">
+        <div class="box-header">🔍 كشف تصفية الأوزان الداخلة لمادة أو جهة مسلمة محددة</div>
+        <div class="f-grid no-print">
+          <div class="field"><label>المادة / الصنف</label><select id="f-in-mat" onchange="drawFlt()"><option value="">الكل</option></select></div>
+          <div class="field"><label>الجهة المسلمة</label><select id="f-in-ent" onchange="drawFlt()"><option value="">الكل</option></select></div>
+          <div class="field"><label>المستودع</label><select id="f-in-wh" onchange="drawFlt()"><option value="">الكل</option></select></div>
+        </div>
+        <p style="font-weight:800; color:var(--green); margin:12px 0;">إجمالي الأوزان الداخلة المصفّاة: <span id="tot-fin">0.00</span> كغ</p>
+        <div class="t-scroll">
+          <table>
+            <thead><tr><th>رقم المذكرة</th><th>التاريخ</th><th>المستودع</th><th>الجهة المسلمة</th><th>المادة</th><th>الوزن الداخل (كغ)</th><th>المتعهد</th><th>أجور الإدخال ($)</th><th>قيد الأمين</th><th>التدقيق</th></tr></thead>
+            <tbody id="tb-fin"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. تصفية الإخراجات -->
+    <div id="v6" class="view">
+      <div class="box">
+        <div class="box-header">🔎 كشف تصفية الأوزان المخرجة لمادة أو مستودع محدد</div>
+        <div class="f-grid no-print">
+          <div class="field"><label>المادة / الصنف</label><select id="f-out-mat" onchange="drawFlt()"><option value="">الكل</option></select></div>
+          <div class="field"><label>الجهة المستلمة</label><select id="f-out-ent" onchange="drawFlt()"><option value="">الكل</option></select></div>
+          <div class="field"><label>المستودع</label><select id="f-out-wh" onchange="drawFlt()"><option value="">الكل</option></select></div>
+        </div>
+        <p style="font-weight:800; color:var(--red); margin:12px 0;">إجمالي الأوزان المخرجة المصفّاة: <span id="tot-fout">0.00</span> كغ</p>
+        <div class="t-scroll">
+          <table>
+            <thead><tr><th>رقم المذكرة</th><th>التاريخ</th><th>المستودع</th><th>الجهة المستلمة / العميل</th><th>المادة</th><th>الوزن المخرج (كغ)</th><th>المتعهد</th><th>أجور الإخراج ($)</th><th>قيد الأمين</th><th>التدقيق</th></tr></thead>
+            <tbody id="tb-fout"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. إحصاء الجهات -->
+    <div id="v7" class="view">
+      <div class="box">
+        <div class="box-header">🏢 إحصاء وجرد الكميات والأوزان الإجمالية لكل جهة (مسلمة / مستلمة)</div>
+        <div class="t-scroll">
+          <table>
+            <thead><tr><th>اسم الجهة</th><th>عدد مذكرات الإدخال (منها)</th><th>إجمالي الأوزان المستلمة منها (كغ)</th><th>عدد مذكرات الإخراج (إليها)</th><th>إجمالي الأوزان المسلمة إليها (كغ)</th><th>صافي حركة الوزن (كغ)</th></tr></thead>
+            <tbody id="tb-ent"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. أجور المتعهدين -->
+    <div id="v8" class="view">
+      <div class="box">
+        <div class="box-header">👷 حسابات وأجور المتعهدين بالدولار الأمريكي ($) - فرع دير الزور</div>
+        <div class="t-scroll">
+          <table>
+            <thead><tr><th>اسم المتعهد</th><th>إجمالي الأوزان المنقولة (كغ)</th><th>أجور الإدخال ($)</th><th>أجور الإخراج ($)</th><th>إجمالي المستحق ($)</th><th>المدفوع من الصندوق ($)</th><th>الرصيد المتبقي ($)</th><th>حالة الحساب</th></tr></thead>
+            <tbody id="tb-cont"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. الصندوق والمصاريف -->
+    <div id="v9" class="view">
+      <div class="box no-print">
+        <div class="box-header">💰 تسجيل حركة صندوق أو مصاريف يومية (ليرة سورية / دولار)</div>
+        <div class="f-grid">
+          <div class="field"><label>رقم السند / الإيصال *</label><input type="text" id="cb-doc"></div>
+          <div class="field"><label>التاريخ *</label><input type="date" id="cb-date"></div>
+          <div class="field"><label>نوع الحركة *</label><select id="cb-type" class="s-ctype"></select></div>
+          <div class="field"><label>اسم المتعهد / المستفيد</label><select id="cb-ben" class="s-cont-all"></select></div>
+          <div class="field"><label>وارد / مقبوض (ل.س)</label><input type="number" id="cb-isyp" value="0"></div>
+          <div class="field"><label>صادر / مصروف (ل.س)</label><input type="number" id="cb-osyp" value="0"></div>
+          <div class="field"><label>وارد / مقبوض ($)</label><input type="number" id="cb-iusd" value="0" step="0.01"></div>
+          <div class="field"><label>صادر / مصروف ($)</label><input type="number" id="cb-ousd" value="0" step="0.01"></div>
+          <div class="field"><label>البيان / التفاصيل *</label><input type="text" id="cb-desc"></div>
+          <div class="field"><label>رقم القيد في الأمين</label><input type="text" id="cb-am"></div>
+          <div class="field"><label>حالة التدقيق</label><select id="cb-aud"><option>غير مدقق</option><option>مدقق</option></select></div>
+        </div>
+        <button type="button" class="btn-grn" style="margin-top:15px;" onclick="addCash()">➕ حفظ السند المالي</button>
+      </div>
+      <div class="box">
+        <div class="box-header">سجل الصندوق والمصاريف اليومية</div>
+        <div class="t-scroll">
+          <table>
+            <thead><tr><th>رقم السند</th><th>التاريخ</th><th>نوع الحركة</th><th>المستفيد / المتعهد</th><th>وارد (ل.س)</th><th>صادر (ل.س)</th><th>وارد ($)</th><th>صادر ($)</th><th>البيان</th><th>قيد الأمين</th><th>التدقيق</th><th class="no-print">حذف</th></tr></thead>
+            <tbody id="tb-cash"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. البيانات الأساسية -->
+    <div id="v10" class="view">
+      <div class="box">
+        <div class="box-header">⚙ إدارة القوائم الأساسية المعتمدة (خيار التعديل مفعّل)</div>
+
+        <div id="edit-drawer">
+          <div style="font-weight:800; color:var(--amber); margin-bottom:8px;">✏️ تعديل الاسم المحدد (سيتم تحديثه تلقائياً في كافة القيود والمذكرات السابقة):</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="edit-inp" style="flex:1; min-width:220px; border:2px solid var(--amber);">
+            <button type="button" class="btn-grn" onclick="saveEdit()">💾 حفظ التعديل</button>
+            <button type="button" class="btn-red" onclick="closeEdit()">إلغاء</button>
+          </div>
+        </div>
+
+        <div class="master-cols">
+          <div class="m-panel">
+            <label style="font-weight:800; font-size:13.5px;">🏭 المستودعات المعتمدة</label>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="nw-wh" placeholder="إضافة مستودع...">
+              <button type="button" class="btn-sky btn-xs" onclick="addM('warehouses','nw-wh')">➕ إضافة</button>
+            </div>
+            <ul id="ul-warehouses" class="m-ul"></ul>
+          </div>
+
+          <div class="m-panel">
+            <label style="font-weight:800; font-size:13.5px;">📦 المواد والأصناف المعتمدة</label>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="nw-mat" placeholder="إضافة مادة / صنف...">
+              <button type="button" class="btn-sky btn-xs" onclick="addM('materials','nw-mat')">➕ إضافة</button>
+            </div>
+            <ul id="ul-materials" class="m-ul"></ul>
+          </div>
+
+          <div class="m-panel">
+            <label style="font-weight:800; font-size:13.5px;">👷 أسماء المتعهدين</label>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="nw-cont" placeholder="إضافة متعهد...">
+              <button type="button" class="btn-sky btn-xs" onclick="addM('contractors','nw-cont')">➕ إضافة</button>
+            </div>
+            <ul id="ul-contractors" class="m-ul"></ul>
+          </div>
+
+          <div class="m-panel">
+            <label style="font-weight:800; font-size:13.5px;">🏢 الجهات (المسلمة / المستلمة)</label>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="nw-ent" placeholder="إضافة جهة...">
+              <button type="button" class="btn-sky btn-xs" onclick="addM('entities','nw-ent')">➕ إضافة</button>
+            </div>
+            <ul id="ul-entities" class="m-ul"></ul>
+          </div>
+
+          <div class="m-panel">
+            <label style="font-weight:800; font-size:13.5px;">💳 أنواع حركات الصندوق</label>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="text" id="nw-ctype" placeholder="إضافة نوع حركة...">
+              <button type="button" class="btn-sky btn-xs" onclick="addM('cashTypes','nw-ctype')">➕ إضافة</button>
+            </div>
+            <ul id="ul-cashTypes" class="m-ul"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var db = {
+  lists: {
+    warehouses: [
+      "مستودع دير الزور اخلاءات",
+      "مستودع دير الزور تحت التشغيل",
+      "مستودع دير الزور - المنطقة الصناعية - تحت التشغيل",
+      "مستودع دير الزور - المنطقة الصناعية - اخلاءات",
+      "مستودع دير الزور مشتريات",
+      "مستودع دير الزور مصادرات"
+    ],
+    materials: [
+      "اجهزه الكترونية _اخلاءات",
+      "خرده المنيوم _اخلاءات",
+      "خرده بلاستيك _اخلاءات",
+      "خرده حديد _اخلاءات",
+      "خرده حديد _مشتريات",
+      "خرده حديد _مصادرات",
+      "دواليب _اخلاءات",
+      "دواليب _مشتريات",
+      "اجهزه الكترونية _مشتريات",
+      "خرده بلاستيك _مشتريات",
+      "خشب _اخلاءات",
+      "خشب _مشتريات"
+    ],
+    cashTypes: [
+      "إيرادات رسوم",
+      "أجور متعهدين",
+      "أجور عمال",
+      "مصاريف نثرية",
+      "صيانة سيارات",
+      "محروقات",
+      "سلفة",
+      "أخرى",
+      "مدور",
+      "انترنت",
+      "مازوت",
+      "صيانة بناء"
+    ],
+    contractors: ["متعهد النقل - أحمد", "متعهد التحميل - محمود"],
+    entities: ["النفوس", "لجنة الإخلاء - الموقع الشمالي", "الإدارة العامة / مصنع الصهر", "ورشة الصيانة"]
+  },
+  inbounds: [],
+  outbounds: [],
+  cashbox: []
+};
+
+try {
+  var st = localStorage.getItem('sm_deir_2027_sidebar_v1');
+  if (st) db = JSON.parse(st);
+} catch (e) {}
+
+function save() {
+  try { localStorage.setItem('sm_deir_2027_sidebar_v1', JSON.stringify(db)); } catch (e) {}
+}
+
+var ed = { k: '', i: -1 };
+function openEdit(k, i) {
+  ed.k = k; ed.i = i;
+  document.getElementById('edit-inp').value = db.lists[k][i];
+  document.getElementById('edit-drawer').style.display = 'block';
+  document.getElementById('edit-inp').focus();
+}
+function closeEdit() {
+  document.getElementById('edit-drawer').style.display = 'none';
+  ed = { k: '', i: -1 };
+}
+function saveEdit() {
+  if (ed.i < 0) return;
+  var k = ed.k, idx = ed.i, oldN = db.lists[k][idx];
+  var newN = document.getElementById('edit-inp').value.trim();
+  if (!newN) return;
+  db.lists[k][idx] = newN;
+  var x;
+  if (k === 'warehouses') {
+    for (x = 0; x < db.inbounds.length; x++) if (db.inbounds[x].wh === oldN) db.inbounds[x].wh = newN;
+    for (x = 0; x < db.outbounds.length; x++) if (db.outbounds[x].wh === oldN) db.outbounds[x].wh = newN;
+  } else if (k === 'materials') {
+    for (x = 0; x < db.inbounds.length; x++) if (db.inbounds[x].mat === oldN) db.inbounds[x].mat = newN;
+    for (x = 0; x < db.outbounds.length; x++) if (db.outbounds[x].mat === oldN) db.outbounds[x].mat = newN;
+  } else if (k === 'contractors') {
+    for (x = 0; x < db.inbounds.length; x++) if (db.inbounds[x].cont === oldN) db.inbounds[x].cont = newN;
+    for (x = 0; x < db.outbounds.length; x++) if (db.outbounds[x].cont === oldN) db.outbounds[x].cont = newN;
+    for (x = 0; x < db.cashbox.length; x++) if (db.cashbox[x].ben === oldN) db.cashbox[x].ben = newN;
+  } else if (k === 'entities') {
+    for (x = 0; x < db.inbounds.length; x++) if (db.inbounds[x].ent === oldN) db.inbounds[x].ent = newN;
+    for (x = 0; x < db.outbounds.length; x++) if (db.outbounds[x].ent === oldN) db.outbounds[x].ent = newN;
+  } else if (k === 'cashTypes') {
+    for (x = 0; x < db.cashbox.length; x++) if (db.cashbox[x].type === oldN) db.cashbox[x].type = newN;
+  }
+  save(); closeEdit(); render();
+}
+
+function addM(k, id) {
+  var inp = document.getElementById(id), v = inp.value.trim();
+  if (!v) return;
+  db.lists[k].push(v); inp.value = ''; save(); render();
+}
+function delM(k, i) { db.lists[k].splice(i, 1); save(); render(); }
+
+function fillSel(sel, arr, emp) {
+  var nodes = document.querySelectorAll(sel);
+  for (var i = 0; i < nodes.length; i++) {
+    var s = nodes[i], c = s.value;
+    var h = emp ? '<option value="">' + emp + '</option>' : '';
+    for (var j = 0; j < arr.length; j++) h += '<option value="' + arr[j] + '">' + arr[j] + '</option>';
+    s.innerHTML = h;
+    if (c) s.value = c;
+  }
+}
+
+function render() {
+  var ks = ['warehouses', 'materials', 'contractors', 'entities', 'cashTypes'];
+  for (var a = 0; a < ks.length; a++) {
+    var k = ks[a], ul = document.getElementById('ul-' + k), h = '';
+    for (var i = 0; i < db.lists[k].length; i++) {
+      h += '<li><span class="m-label">' + db.lists[k][i] + '</span>' +
+           '<button type="button" class="btn-amb btn-xs" onclick="openEdit(\'' + k + '\',' + i + ')">✏️ تعديل</button>' +
+           '<button type="button" class="btn-red btn-xs" onclick="delM(\'' + k + '\',' + i + ')">🗑️</button></li>';
+    }
+    ul.innerHTML = h;
+  }
+
+  fillSel('.s-wh', db.lists.warehouses, '');
+  fillSel('.s-mat', db.lists.materials, '');
+  fillSel('.s-ent', db.lists.entities, 'اختر الجهة...');
+  fillSel('.s-ctype', db.lists.cashTypes, '');
+  fillSel('.s-cont', db.lists.contractors, 'بدون متعهد');
+  fillSel('.s-cont-all', db.lists.contractors, 'غير محدد / أخرى');
+
+  fillSel('#f-in-mat', db.lists.materials, 'الكل');
+  fillSel('#f-in-ent', db.lists.entities, 'الكل');
+  fillSel('#f-in-wh', db.lists.warehouses, 'الكل');
+  fillSel('#f-out-mat', db.lists.materials, 'الكل');
+  fillSel('#f-out-ent', db.lists.entities, 'الكل');
+  fillSel('#f-out-wh', db.lists.warehouses, 'الكل');
+
+  var whH = '', totI = 0, totO = 0;
+  for (var w = 0; w < db.lists.warehouses.length; w++) {
+    var wh = db.lists.warehouses[w], wi = 0, wo = 0;
+    for (var i1 = 0; i1 < db.inbounds.length; i1++) if (db.inbounds[i1].wh === wh) wi += db.inbounds[i1].w;
+    for (var i2 = 0; i2 < db.outbounds.length; i2++) if (db.outbounds[i2].wh === wh) wo += db.outbounds[i2].w;
+    totI += wi; totO += wo;
+    whH +=
+      '<div class="wh-item">' +
+        '<div class="wh-name">🏭 ' + wh + '</div>' +
+        '<div class="wh-line"><span>إجمالي الإدخال:</span><span style="color:var(--green);font-weight:700;">' + wi.toFixed(2) + ' كغ</span></div>' +
+        '<div class="wh-line"><span>إجمالي الإخراج:</span><span style="color:var(--red);font-weight:700;">' + wo.toFixed(2) + ' كغ</span></div>' +
+        '<div class="wh-total"><span>الرصيد المتبقي:</span><span>' + (wi - wo).toFixed(2) + ' كغ</span></div>' +
+      '</div>';
+  }
+  document.getElementById('wh-area').innerHTML = whH;
+
+  var cDue = 0, cPaid = 0, iS = 0, oS = 0, iU = 0, oU = 0, unA = 0;
+  for (var j1 = 0; j1 < db.inbounds.length; j1++) { cDue += db.inbounds[j1].fee; if (db.inbounds[j1].aud === 'غير مدقق') unA++; }
+  for (var j2 = 0; j2 < db.outbounds.length; j2++) { cDue += db.outbounds[j2].fee; if (db.outbounds[j2].aud === 'غير مدقق') unA++; }
+  for (var j3 = 0; j3 < db.cashbox.length; j3++) {
+    var cb = db.cashbox[j3]; iS += cb.isyp; oS += cb.osyp; iU += cb.iusd; oU += cb.ousd;
+    if (cb.type === 'أجور متعهدين') cPaid += cb.ousd;
+    if (cb.aud === 'غير مدقق') unA++;
+  }
+
+  document.getElementById('kpi-area').innerHTML =
+    '<div class="stat-tile g"><div class="st-lbl">📥 إجمالي كميات الإدخال</div><div class="st-num">' + totI.toFixed(2) + ' كغ</div><div class="st-sub">' + db.inbounds.length + ' مذكرة إدخال</div></div>' +
+    '<div class="stat-tile r"><div class="st-lbl">📤 إجمالي كميات الإخراج</div><div class="st-num">' + totO.toFixed(2) + ' كغ</div><div class="st-sub">' + db.outbounds.length + ' مذكرة إخراج</div></div>' +
+    '<div class="stat-tile"><div class="st-lbl">⚖️ صافي الرصيد المستودعي</div><div class="st-num">' + (totI - totO).toFixed(2) + ' كغ</div><div class="st-sub">إجمالي المخزون المتبقي</div></div>' +
+    '<div class="stat-tile a"><div class="st-lbl">👷 متبقي أجور المتعهدين ($)</div><div class="st-num">' + (cDue - cPaid).toFixed(2) + ' $</div><div class="st-sub">المستحق: ' + cDue.toFixed(2) + ' $ | المسدد: ' + cPaid.toFixed(2) + ' $</div></div>' +
+    '<div class="stat-tile g"><div class="st-lbl">💵 صافي الصندوق (ل.س)</div><div class="st-num">' + (iS - oS).toLocaleString() + ' ل.س</div><div class="st-sub">وارد: ' + iS.toLocaleString() + ' | صادر: ' + oS.toLocaleString() + '</div></div>' +
+    '<div class="stat-tile p"><div class="st-lbl">💲 صافي الصندوق ($)</div><div class="st-num">' + (iU - oU).toFixed(2) + ' $</div><div class="st-sub">وارد: ' + iU.toFixed(2) + ' $ | صادر: ' + oU.toFixed(2) + ' $</div></div>' +
+    '<div class="stat-tile r"><div class="st-lbl">⚠️ غير مدقق (الأمين)</div><div class="st-num">' + unA + ' سند</div><div class="st-sub">تحتاج لمطابقة وتدقيق</div></div>';
+
+  var inH = '';
+  for (var x = 0; x < db.inbounds.length; x++) {
+    var r = db.inbounds[x];
+    inH += '<tr><td>'+r.doc+'</td><td>'+r.date+'</td><td>'+r.wh+'</td><td>'+(r.ent||'-')+'</td><td>'+r.mat+'</td><td>'+r.w.toFixed(2)+'</td><td>'+(r.cont||'-')+'</td><td>'+r.fee.toFixed(2)+'</td><td>'+(r.am||'-')+'</td><td>'+r.aud+'</td><td>'+(r.note||'-')+'</td><td class="no-print"><button type="button" class="btn-red btn-xs" onclick="delIn('+x+')">حذف</button></td></tr>';
+  }
+  document.getElementById('tb-in').innerHTML = inH;
+
+  var outH = '';
+  for (var y = 0; y < db.outbounds.length; y++) {
+    var o = db.outbounds[y];
+    outH += '<tr><td>'+o.doc+'</td><td>'+o.date+'</td><td>'+o.wh+'</td><td>'+(o.ent||'-')+'</td><td>'+o.mat+'</td><td>'+o.w.toFixed(2)+'</td><td>'+(o.cont||'-')+'</td><td>'+o.fee.toFixed(2)+'</td><td>'+(o.am||'-')+'</td><td>'+o.aud+'</td><td>'+(o.note||'-')+'</td><td class="no-print"><button type="button" class="btn-red btn-xs" onclick="delOut('+y+')">حذف</button></td></tr>';
+  }
+  document.getElementById('tb-out').innerHTML = outH;
+
+  var invH = '';
+  for (var m = 0; m < db.lists.materials.length; m++) {
+    var mat = db.lists.materials[m], cells = '', mIn = 0, mOut = 0;
+    for (var wI = 0; wI < 6; wI++) {
+      var wN = db.lists.warehouses[wI] || '', wIn = 0, wOut = 0;
+      if (wN) {
+        for (var p = 0; p < db.inbounds.length; p++) if (db.inbounds[p].wh === wN && db.inbounds[p].mat === mat) wIn += db.inbounds[p].w;
+        for (var q = 0; q < db.outbounds.length; q++) if (db.outbounds[q].wh === wN && db.outbounds[q].mat === mat) wOut += db.outbounds[q].w;
+      }
+      mIn += wIn; mOut += wOut;
+      cells += '<td>' + (wIn - wOut).toFixed(2) + '</td>';
+    }
+    invH += '<tr><td>' + (m + 1) + '</td><td><b>' + mat + '</b></td><td>كغ</td>' + cells + '<td>' + mIn.toFixed(2) + '</td><td>' + mOut.toFixed(2) + '</td><td><b>' + (mIn - mOut).toFixed(2) + '</b></td></tr>';
+  }
+  document.getElementById('tb-inv').innerHTML = invH;
+
+  drawFlt();
+
+  var entH = '';
+  for (var e = 0; e < db.lists.entities.length; e++) {
+    var en = db.lists.entities[e], ci = 0, wi2 = 0, co = 0, wo2 = 0;
+    for (var p2 = 0; p2 < db.inbounds.length; p2++) if (db.inbounds[p2].ent === en) { ci++; wi2 += db.inbounds[p2].w; }
+    for (var q2 = 0; q2 < db.outbounds.length; q2++) if (db.outbounds[q2].ent === en) { co++; wo2 += db.outbounds[q2].w; }
+    entH += '<tr><td><b>' + en + '</b></td><td>' + ci + '</td><td>' + wi2.toFixed(2) + '</td><td>' + co + '</td><td>' + wo2.toFixed(2) + '</td><td>' + (wi2 - wo2).toFixed(2) + '</td></tr>';
+  }
+  document.getElementById('tb-ent').innerHTML = entH;
+
+  var contH = '';
+  for (var cI = 0; cI < db.lists.contractors.length; cI++) {
+    var cn = db.lists.contractors[cI], tw = 0, fi = 0, fo = 0, pd = 0;
+    for (var p3 = 0; p3 < db.inbounds.length; p3++) if (db.inbounds[p3].cont === cn) { tw += db.inbounds[p3].w; fi += db.inbounds[p3].fee; }
+    for (var q3 = 0; q3 < db.outbounds.length; q3++) if (db.outbounds[q3].cont === cn) { tw += db.outbounds[q3].w; fo += db.outbounds[q3].fee; }
+    for (var cb2 = 0; cb2 < db.cashbox.length; cb2++) if (db.cashbox[cb2].ben === cn && db.cashbox[cb2].type === 'أجور متعهدين') pd += db.cashbox[cb2].ousd;
+    var due = fi + fo, bal = due - pd;
+    contH += '<tr><td><b>' + cn + '</b></td><td>' + tw.toFixed(2) + '</td><td>' + fi.toFixed(2) + '</td><td>' + fo.toFixed(2) + '</td><td><b>' + due.toFixed(2) + '</b></td><td>' + pd.toFixed(2) + '</td><td><b>' + bal.toFixed(2) + '</b></td><td>' + (bal <= 0 ? 'مسدد' : 'مستحق الدفع') + '</td></tr>';
+  }
+  document.getElementById('tb-cont').innerHTML = contH;
+
+  var cashH = '';
+  for (var z = 0; z < db.cashbox.length; z++) {
+    var cz = db.cashbox[z];
+    cashH += '<tr><td>'+cz.doc+'</td><td>'+cz.date+'</td><td>'+cz.type+'</td><td>'+(cz.ben||'-')+'</td><td>'+cz.isyp+'</td><td>'+cz.osyp+'</td><td>'+cz.iusd.toFixed(2)+'</td><td>'+cz.ousd.toFixed(2)+'</td><td>'+cz.desc+'</td><td>'+(cz.am||'-')+'</td><td>'+cz.aud+'</td><td class="no-print"><button type="button" class="btn-red btn-xs" onclick="delCash('+z+')">حذف</button></td></tr>';
+  }
+  document.getElementById('tb-cash').innerHTML = cashH;
+}
+
+function drawFlt() {
+  var fm = document.getElementById('f-in-mat').value, fe = document.getElementById('f-in-ent').value, fw = document.getElementById('f-in-wh').value;
+  var h1 = '', t1 = 0;
+  for (var i = 0; i < db.inbounds.length; i++) {
+    var r = db.inbounds[i];
+    if ((!fm || r.mat === fm) && (!fe || r.ent === fe) && (!fw || r.wh === fw)) {
+      t1 += r.w;
+      h1 += '<tr><td>'+r.doc+'</td><td>'+r.date+'</td><td>'+r.wh+'</td><td>'+(r.ent||'-')+'</td><td>'+r.mat+'</td><td>'+r.w.toFixed(2)+'</td><td>'+(r.cont||'-')+'</td><td>'+r.fee.toFixed(2)+'</td><td>'+(r.am||'-')+'</td><td>'+r.aud+'</td></tr>';
+    }
+  }
+  document.getElementById('tot-fin').innerText = t1.toFixed(2);
+  document.getElementById('tb-fin').innerHTML = h1;
+
+  var om = document.getElementById('f-out-mat').value, oe = document.getElementById('f-out-ent').value, ow = document.getElementById('f-out-wh').value;
+  var h2 = '', t2 = 0;
+  for (var j = 0; j < db.outbounds.length; j++) {
+    var o = db.outbounds[j];
+    if ((!om || o.mat === om) && (!oe || o.ent === oe) && (!ow || o.wh === ow)) {
+      t2 += o.w;
+      h2 += '<tr><td>'+o.doc+'</td><td>'+o.date+'</td><td>'+o.wh+'</td><td>'+(o.ent||'-')+'</td><td>'+o.mat+'</td><td>'+o.w.toFixed(2)+'</td><td>'+(o.cont||'-')+'</td><td>'+o.fee.toFixed(2)+'</td><td>'+(o.am||'-')+'</td><td>'+o.aud+'</td></tr>';
+    }
+  }
+  document.getElementById('tot-fout').innerText = t2.toFixed(2);
+  document.getElementById('tb-fout').innerHTML = h2;
+}
+
+function addIn() {
+  var doc = document.getElementById('in-doc').value.trim(), date = document.getElementById('in-date').value;
+  var wh = document.getElementById('in-wh').value, ent = document.getElementById('in-ent').value, mat = document.getElementById('in-mat').value;
+  var w = parseFloat(document.getElementById('in-w').value), cont = document.getElementById('in-cont').value;
+  var fee = parseFloat(document.getElementById('in-fee').value) || 0, am = document.getElementById('in-am').value.trim();
+  var aud = document.getElementById('in-aud').value, note = document.getElementById('in-note').value.trim();
+  if (!doc || !date || isNaN(w) || w <= 0) return;
+  db.inbounds.push({ doc: doc, date: date, wh: wh, ent: ent, mat: mat, w: w, cont: cont, fee: fee, am: am, aud: aud, note: note });
+  document.getElementById('in-doc').value = ''; document.getElementById('in-w').value = '';
+  save(); render();
+}
+function delIn(i) { db.inbounds.splice(i, 1); save(); render(); }
+
+function addOut() {
+  var doc = document.getElementById('out-doc').value.trim(), date = document.getElementById('out-date').value;
+  var wh = document.getElementById('out-wh').value, ent = document.getElementById('out-ent').value, mat = document.getElementById('out-mat').value;
+  var w = parseFloat(document.getElementById('out-w').value), cont = document.getElementById('out-cont').value;
+  var fee = parseFloat(document.getElementById('out-fee').value) || 0, am = document.getElementById('out-am').value.trim();
+  var aud = document.getElementById('out-aud').value, note = document.getElementById('out-note').value.trim();
+  if (!doc || !date || isNaN(w) || w <= 0) return;
+  db.outbounds.push({ doc: doc, date: date, wh: wh, ent: ent, mat: mat, w: w, cont: cont, fee: fee, am: am, aud: aud, note: note });
+  document.getElementById('out-doc').value = ''; document.getElementById('out-w').value = '';
+  save(); render();
+}
+function delOut(i) { db.outbounds.splice(i, 1); save(); render(); }
+
+function addCash() {
+  var doc = document.getElementById('cb-doc').value.trim(), date = document.getElementById('cb-date').value;
+  var type = document.getElementById('cb-type').value, ben = document.getElementById('cb-ben').value;
+  var isyp = parseFloat(document.getElementById('cb-isyp').value) || 0, osyp = parseFloat(document.getElementById('cb-osyp').value) || 0;
+  var iusd = parseFloat(document.getElementById('cb-iusd').value) || 0, ousd = parseFloat(document.getElementById('cb-ousd').value) || 0;
+  var desc = document.getElementById('cb-desc').value.trim(), am = document.getElementById('cb-am').value.trim(), aud = document.getElementById('cb-aud').value;
+  if (!doc || !date || !desc) return;
+  db.cashbox.push({ doc: doc, date: date, type: type, ben: ben, isyp: isyp, osyp: osyp, iusd: iusd, ousd: ousd, desc: desc, am: am, aud: aud });
+  document.getElementById('cb-doc').value = ''; document.getElementById('cb-desc').value = '';
+  save(); render();
+}
+function delCash(i) { db.cashbox.splice(i, 1); save(); render(); }
+
+function saveBackup() {
+  var a = document.createElement('a');
+  a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
+  a.download = "نسخة_معادن_ديرالزور_2027.json"; a.click();
+}
+function loadBackup(inp) {
+  var f = inp.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(e) { try { db = JSON.parse(e.target.result); save(); render(); } catch (err) {} };
+  r.readAsText(f);
+}
+function exportCSV() {
+  var c = "\uFEFFالنوع,رقم المذكرة,التاريخ,المستودع,الجهة,المادة,الوزن,المتعهد,الأجرة,الأمين,التدقيق\n";
+  for (var i = 0; i < db.inbounds.length; i++) { var r = db.inbounds[i]; c += "إدخال,"+r.doc+","+r.date+","+r.wh+","+r.ent+","+r.mat+","+r.w+","+r.cont+","+r.fee+","+r.am+","+r.aud+"\n"; }
+  for (var j = 0; j < db.outbounds.length; j++) { var o = db.outbounds[j]; c += "إخراج,"+o.doc+","+o.date+","+o.wh+","+o.ent+","+o.mat+","+o.w+","+o.cont+","+o.fee+","+o.am+","+o.aud+"\n"; }
+  var a = document.createElement('a');
+  a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(c);
+  a.download = "تقرير_معادن_ديرالزور_2027.csv"; a.click();
+}
+
+var todayStr = new Date().toISOString().split('T')[0];
+document.getElementById('in-date').value = todayStr;
+document.getElementById('out-date').value = todayStr;
+document.getElementById('cb-date').value = todayStr;
+render();
+</script>
+</body>
+</html>
